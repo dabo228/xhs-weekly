@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>营销周报 2025.12.31-2026.01.28</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+            background: #f5f5f5;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #FF6B6B 0%, #FF8E53 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .header .subtitle {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .section {
+            padding: 25px 30px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .section:last-child {
+            border-bottom: none;
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-left: 4px solid;
+            padding-left: 15px;
+        }
+
+        .section-title.warning { border-color: #FF6B6B; color: #FF6B6B; }
+        .section-title.problem { border-color: #FFD93D; color: #E6B800; }
+        .section-title.trend { border-color: #6C5CE7; color: #6C5CE7; }
+        .section-title.strategy { border-color: #27AE60; color: #27AE60; }
+        .section-title.action { border-color: #3498DB; color: #3498DB; }
+
+        /* 警告卡片 */
+        .warning-card {
+            background: #FFF5F5;
+            border-left: 4px solid #FF6B6B;
+            padding: 15px;
+            margin-bottom: 12px;
+            border-radius: 0 6px 6px 0;
+        }
+
+        .warning-card.severe {
+            background: #FFE5E5;
+            border-left: 4px solid #C62828;
+        }
+
+        .warning-title {
+            font-weight: 600;
+            color: #D63031;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .warning-content {
+            color: #666;
+            font-size: 13px;
+        }
+
+        /* 问题卡片 */
+        .problem-card {
+            background: #FFFBF0;
+            border-left: 4px solid #FFD93D;
+            padding: 15px;
+            margin-bottom: 12px;
+            border-radius: 0 6px 6px 0;
+        }
+
+        .problem-title {
+            font-weight: 600;
+            color: #E6B800;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .problem-content {
+            color: #666;
+            font-size: 13px;
+        }
+
+        .problem-source {
+            color: #999;
+            font-size: 12px;
+            margin-top: 8px;
+        }
+
+        /* 趋势卡片 */
+        .trend-card {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            background: #F8F9FA;
+            margin-bottom: 10px;
+            border-radius: 6px;
+        }
+
+        .trend-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            margin-right: 15px;
+        }
+
+        .trend-up { background: #E8F5E9; }
+        .trend-down { background: #FFEBEE; }
+        .trend-neutral { background: #FFF3E0; }
+
+        .trend-info {
+            flex: 1;
+        }
+
+        .trend-title {
+            font-weight: 600;
+            color: #333;
+            font-size: 14px;
+            margin-bottom: 3px;
+        }
+
+        .trend-desc {
+            font-size: 13px;
+            color: #666;
+        }
+
+        /* 策略卡片 */
+        .strategy-card {
+            background: #F0FFF4;
+            border-left: 4px solid #27AE60;
+            padding: 15px;
+            margin-bottom: 12px;
+            border-radius: 0 6px 6px 0;
+        }
+
+        .strategy-title {
+            font-weight: 600;
+            color: #27AE60;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .strategy-content {
+            color: #666;
+            font-size: 13px;
+        }
+
+        .strategy-source {
+            color: #999;
+            font-size: 12px;
+            margin-top: 8px;
+        }
+
+        /* 行动建议 */
+        .action-list {
+            list-style: none;
+        }
+
+        .action-item {
+            display: flex;
+            align-items: flex-start;
+            padding: 12px 15px;
+            background: #F0F7FF;
+            margin-bottom: 10px;
+            border-radius: 6px;
+        }
+
+        .action-number {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: #3498DB;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 600;
+            margin-right: 12px;
+            flex-shrink: 0;
+        }
+
+        .action-text {
+            color: #333;
+            font-size: 14px;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: #999;
+            font-size: 12px;
+            background: #F8F9FA;
+        }
+
+        /* 小标签 */
+        .tag {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 11px;
+            margin-right: 5px;
+        }
+
+        .tag-danger { background: #FFEBEE; color: #C62828; }
+        .tag-warning { background: #FFF3E0; color: #EF6C00; }
+        .tag-success { background: #E8F5E9; color: #2E7D32; }
+        .tag-info { background: #E3F2FD; color: #1565C0; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>小红书营销周报</h1>
+            <div class="subtitle">2025.12.31 - 2026.01.28</div>
+        </div>
+
+        <!-- Section 1: 违禁词预警 -->
+        <div class="section">
+            <div class="section-title warning">违禁词与风险预警</div>
+
+            <div class="warning-card severe">
+                <div class="warning-title">五块账号被禁言半个月</div>
+                <div class="warning-content">
+                    1月21号被判定引流，禁言半个月到2月4号。<br>
+                    <strong>提醒：</strong>大家尽量不要主动去私信客户，很容易被判定导流，回复话术稍微简短一些。
+                </div>
+                <div style="margin-top: 10px;">
+                    <span class="tag tag-danger">来源：五块</span>
+                    <span class="tag tag-warning">时间：1.15-1.28</span>
+                </div>
+            </div>
+
+            <div class="warning-card">
+                <div class="warning-title">发现违禁词："位置"</div>
+                <div class="warning-content">
+                    在正文标注"投放位置"的帖子被关进"黑屋"仅自己可见。<br>
+                    <strong>解决方案：</strong>删除"位置"改成"投放"后恢复正常。
+                </div>
+                <div style="margin-top: 10px;">
+                    <span class="tag tag-danger">来源：泡泡</span>
+                    <span class="tag tag-info">时间：12.31-1.14</span>
+                </div>
+            </div>
+
+            <div style="background: #F8F9FA; padding: 15px; border-radius: 6px; color: #666; font-size: 13px;">
+                <strong>其他同事反馈：</strong>冰冰、帽子、77、十七均表示暂未发现新违禁词
+            </div>
+        </div>
+
+        <!-- Section 2: 运营难点归类 -->
+        <div class="section">
+            <div class="section-title problem">运营难点汇总</div>
+
+            <div class="problem-card">
+                <div class="problem-title">私信风险高，容易被判定导流</div>
+                <div class="problem-content">
+                    主动私信客户很容易被判定导流，回复率也很低。尽量少回复私信，会被系统提示警告。回复话术要简短，可以换换形式（表情包、视频等）。
+                </div>
+                <div class="problem-source">来源：五块、77</div>
+            </div>
+
+            <div class="problem-card">
+                <div class="problem-title">素材重复导致流量差</div>
+                <div class="problem-content">
+                    笔记如果素材重复度高，或者相同案例发布时间靠后，流量会很差，且容易突然断流。素材少时要拉开不同账号发布间隔，降低系统判定原创率低的概率。
+                </div>
+                <div class="problem-source">来源：帽子</div>
+            </div>
+
+            <div class="problem-card">
+                <div class="problem-title">笔记同质化问题</div>
+                <div class="problem-content">
+                    需要注意笔记的同质化问题，可以用视频、图文等多种形式宣传媒体，提高内容差异化。
+                </div>
+                <div class="problem-source">来源：77</div>
+            </div>
+
+            <div class="problem-card">
+                <div class="problem-title">点赞多但咨询少</div>
+                <div class="problem-content">
+                    有些笔记点赞多但咨询少，需要关注内容是否能有效引导咨询。
+                </div>
+                <div class="problem-source">来源：泡泡（蜜蜂账号）</div>
+            </div>
+        </div>
+
+        <!-- Section 3: 咨询趋势分析 -->
+        <div class="section">
+            <div class="section-title trend">咨询趋势</div>
+
+            <div class="trend-card">
+                <div class="trend-icon trend-up">📈</div>
+                <div class="trend-info">
+                    <div class="trend-title">木屋账号曝光暴涨至45.9万</div>
+                    <div class="trend-desc">接下来把运营重点放在木屋账号上，多发大屏推荐笔记（十七）</div>
+                </div>
+            </div>
+
+            <div class="trend-card">
+                <div class="trend-icon trend-up">📈</div>
+                <div class="trend-info">
+                    <div class="trend-title">三亚、马来西亚、新加坡咨询多</div>
+                    <div class="trend-desc">年关将近，品牌客户需求多，可以多发海外媒体推荐（帽子）</div>
+                </div>
+            </div>
+
+            <div class="trend-card">
+                <div class="trend-icon trend-up">📈</div>
+                <div class="trend-info">
+                    <div class="trend-title">星星账号咨询上升</div>
+                    <div class="trend-desc">最近帖子数据上升，带动账号被刷到的概率增加（冰冰）</div>
+                </div>
+            </div>
+
+            <div class="trend-card">
+                <div class="trend-icon trend-neutral">📊</div>
+                <div class="trend-info">
+                    <div class="trend-title">七七认证蓝V企业号</div>
+                    <div class="trend-desc">企业号认证能更好吸引品牌客户（77）</div>
+                </div>
+            </div>
+
+            <div class="trend-card">
+                <div class="trend-icon trend-down">📉</div>
+                <div class="trend-info">
+                    <div class="trend-title">品牌投放账号咨询下降</div>
+                    <div class="trend-desc">尝试多发合集类笔记，会带来一些咨询但增长不多（冰冰）</div>
+                </div>
+            </div>
+
+            <div class="trend-card">
+                <div class="trend-icon trend-down">📉</div>
+                <div class="trend-info">
+                    <div class="trend-title">明星生日大屏推荐效果不好</div>
+                    <div class="trend-desc">决定放弃这个主题，重新做其他主题的大屏推荐（十七）</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 4: 有效策略总结 -->
+        <div class="section">
+            <div class="section-title strategy">有效策略</div>
+
+            <div class="strategy-card">
+                <div class="strategy-title">爆款笔记后2-3天集中发合集</div>
+                <div class="strategy-content">
+                    出现爆款笔记后两三天，流量会持续变好，咨询人数增加。可以在这个阶段内多发一些合集，重心还是在爆款笔记上。
+                </div>
+                <div class="strategy-source">来源：帽子</div>
+            </div>
+
+            <div class="strategy-card">
+                <div class="strategy-title">图文比例增加提高搜索流量</div>
+                <div class="strategy-content">
+                    小茉莉账号图文比例增加后，搜索流量有提高，咨询比上月增多。
+                </div>
+                <div class="strategy-source">来源：泡泡</div>
+            </div>
+
+            <div class="strategy-card">
+                <div class="strategy-title">认证蓝V企业号吸引品牌客户</div>
+                <div class="strategy-content">
+                    七七认证了蓝V号，有了企业号的认证能更好的吸引品牌客户。
+                </div>
+                <div class="strategy-source">来源：77</div>
+            </div>
+
+            <div class="strategy-card">
+                <div class="strategy-title">对未回复咨询二次触达</div>
+                <div class="strategy-content">
+                    对未回复的咨询在隔一段时间后再次询问，可以提高转化。
+                </div>
+                <div class="strategy-source">来源：冰冰</div>
+            </div>
+
+            <div class="strategy-card">
+                <div class="strategy-title">侧重海外项目合集</div>
+                <div class="strategy-content">
+                    桃桃账号因为海外项目的人多，侧重发一些海外的项目合集，效果较好。
+                </div>
+                <div class="strategy-source">来源：泡泡</div>
+            </div>
+        </div>
+
+        <!-- Section 5: 下周建议 -->
+        <div class="section">
+            <div class="section-title action">下周行动建议</div>
+
+            <ul class="action-list">
+                <li class="action-item">
+                    <span class="action-number">1</span>
+                    <span class="action-text"><strong>警惕私信导流风险</strong>：不要主动私信客户，回复话术简短，避免被判定导流禁言</span>
+                </li>
+                <li class="action-item">
+                    <span class="action-number">2</span>
+                    <span class="action-text"><strong>注意"位置"违禁词</strong>：检查现有笔记，将"投放位置"改为"投放"，避免被限流</span>
+                </li>
+                <li class="action-item">
+                    <span class="action-number">3</span>
+                    <span class="action-text"><strong>抓住海外需求窗口</strong>：多发三亚、马来西亚、新加坡等海外媒体推荐内容</span>
+                </li>
+                <li class="action-item">
+                    <span class="action-number">4</span>
+                    <span class="action-text"><strong>提高内容差异化</strong>：避免素材重复，拉开相同案例发布间隔，尝试视频、图文等多种形式</span>
+                </li>
+                <li class="action-item">
+                    <span class="action-number">5</span>
+                    <span class="action-text"><strong>关注高曝光账号</strong>：木屋账号曝光暴涨，是重点运营的好时机</span>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            报告生成时间: 2026-01-29 | 数据来源: 营销组个人周总结 | AI整理
+        </div>
+    </div>
+</body>
+</html>
